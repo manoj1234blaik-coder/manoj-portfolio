@@ -896,6 +896,21 @@ button {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+
+  .hero-character-wrap {
+    animation-duration: 6s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .marquee-track {
+    animation-duration: 28s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .motion-carousel-track {
+    animation-duration: 34s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 /* CUSTOM INTERACTIVE CURSOR */
 .custom-cursor {
@@ -1337,7 +1352,7 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .motion-carousel-track {
-    animation: none;
+    animation: motionGalleryLoop 34s linear infinite !important;
   }
 }
 /* MOTION GRAPHICS — TEXT REVEAL */
