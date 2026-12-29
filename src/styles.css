@@ -546,9 +546,11 @@ button {
   margin-top: 90px;
   position: relative;
 }
+
 .project-layout + .project-layout {
-  margin-top: 150px;
+  margin-top: 125px;
 }
+
 .project-copy {
   min-width: 0;
   max-width: 540px;
@@ -616,16 +618,17 @@ button {
   height: 100%;
   border: 0;
 }
+
 .project-caption {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
-  margin-top: 16px;
+  margin-top: 18px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   line-height: 1.5;
 }
 
@@ -674,9 +677,9 @@ button {
 .contact-heading {
   font-family: var(--heading-font);
   font-size: clamp(65px, 10vw, 130px);
-  line-height: 0.98;
-  letter-spacing: -6px;
-  margin-top: 65px;
+  line-height: 1.02;
+  letter-spacing: -5px;
+  margin-top: 55px;
 }
 .contact-btn {
   margin-top: 35px;
@@ -694,9 +697,9 @@ button {
 }
 .footer > span,
 .footer > a:last-child {
-  color: #898391;
-  font-size: 9px;
-  letter-spacing: 1.3px;
+  color: #aaa4b4;
+  font-size: 10px;
+  letter-spacing: 1.2px;
   font-weight: 600;
 }
 .footer > a:last-child:hover {
@@ -874,17 +877,13 @@ button {
     min-height: 390px;
   }
   .contact-heading {
-    font-size: clamp(65px, 15vw, 95px);
-    letter-spacing: -4px;
+    font-size: clamp(48px, 12vw, 72px);
+    letter-spacing: -3px;
     margin-top: 55px;
   }
   .footer {
     padding: 25px 6%;
     flex-wrap: wrap;
-  }
-  .footer > span,
-  .footer > a:last-child {
-    font-size: 7px;
   }
 }
 
@@ -968,9 +967,9 @@ button {
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 700px), (hover: none), (pointer: coarse) {
   .custom-cursor {
-    display: none;
+    display: none !important;
   }
 }
 /* ================================
@@ -999,7 +998,7 @@ button {
 .reels-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  gap: 32px;
 }
 
 .reel-card {
@@ -1066,7 +1065,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 2px;
+  padding: 16px 2px;
   border-bottom: 1px solid rgba(203, 179, 232, 0.2);
 }
 
@@ -1108,11 +1107,13 @@ button {
 
   .reels-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
   }
 
   .reel-caption {
-    padding: 12px 2px;
+    padding: 14px 2px;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .reel-caption h3 {
@@ -1145,18 +1146,19 @@ button {
 }
 
 .motion-gallery-heading {
-  margin: 65px 0 55px;
+  margin: 55px 0 45px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 30px;
+  gap: 40px;
 }
 
 .motion-gallery-heading p {
-  max-width: 310px;
-  color: var(--muted);
+  max-width: 340px;
+  color: #b8b2c2;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.8;
+  letter-spacing: 0.2px;
 }
 
 .motion-gallery-heading .section-heading span {
@@ -1266,10 +1268,11 @@ button {
 }
 
 .motion-reel-label {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  color: #c5bdcf;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
 }
 
 @keyframes motionGalleryLoop {
@@ -1284,11 +1287,13 @@ button {
 .motion-gallery-footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  color: #aaa4b4;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  line-height: 1.6;
 }
 
 .motion-gallery-footer span:last-child {
@@ -1306,11 +1311,11 @@ button {
   }
 
   .motion-carousel {
-    padding: 25px 0 35px;
+    padding: 15px 0 35px;
   }
 
   .motion-carousel-track {
-    gap: 14px;
+    gap: 18px;
     animation-duration: 34s;
   }
 
@@ -1324,8 +1329,9 @@ button {
   }
 
   .motion-gallery-footer {
-    font-size: 7px;
-    letter-spacing: 0.8px;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    line-height: 1.5;
   }
 }
 
@@ -1464,9 +1470,101 @@ button {
 
 @media (max-width: 600px) {
   .sound-toggle {
-    right: 16px;
-    bottom: 18px;
-    padding: 11px 15px;
-    font-size: 9px;
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 12px;
+    font-size: 8px;
+    gap: 7px;
   }
+
+  .sound-toggle span {
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   TYPOGRAPHY REFINEMENT — STEP 01
+================================= */
+
+:root {
+  --muted: #b8b2c2;
+}
+
+/* Body descriptions */
+.hero-description,
+.about-copy p,
+.project-description,
+.video-editing-heading p,
+.motion-gallery-heading p {
+  color: #b8b2c2;
+  line-height: 1.8;
+}
+
+/* Small section labels */
+.section-top span:last-child {
+  color: #9992a3;
+}
+
+/* Improve project metadata readability */
+.project-caption {
+  color: #aaa4b4;
+  line-height: 1.6;
+}
+
+/* =================================
+   HERO REFINEMENT — STEP 02
+================================= */
+
+/* Eyebrow: slightly tighter typography */
+.hero .eyebrow {
+  letter-spacing: 3px;
+  margin-bottom: 32px;
+}
+
+/* Character index: prevent overlap with sound toggle */
+.character-index {
+  right: 3%;
+  bottom: 10%;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  white-space: nowrap;
+}
+
+/* Hero metadata: improve readability */
+.hero-meta {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #aaa4b4;
+}
+
+/* Keep hero text spacing consistent */
+.hero-description {
+  line-height: 1.85;
+}
+
+/* =================================
+   ABOUT SECTION — REFINEMENT 01
+================================= */
+
+.about-layout {
+  margin-top: 68px;
+  gap: 9%;
+  align-items: center;
+}
+
+.about-copy {
+  max-width: 500px;
+}
+
+.about-copy p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #b8b2c2;
+  margin-bottom: 22px;
+}
+
+.about-copy .text-link {
+  margin-top: 14px;
+  letter-spacing: 1.4px;
+  padding-bottom: 9px;
 }

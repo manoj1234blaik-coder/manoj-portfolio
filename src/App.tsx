@@ -13,6 +13,8 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = React.useState(false);
   const [hoveredVideo, setHoveredVideo] =
     React.useState<HTMLVideoElement | null>(null);
+  const [activeMobileVideo, setActiveMobileVideo] =
+    React.useState<HTMLVideoElement | null>(null);
   React.useEffect(() => {
     const videos = document.querySelectorAll<HTMLVideoElement>(
       "video.project-video"
@@ -37,9 +39,15 @@ export default function App() {
           video.closest("#video-editing, #motion-graphics")
         );
 
-        const shouldPlaySound =
-          soundEnabled &&
-          (isHoverSection ? hoveredVideo === video : ratio > 0.15);
+        const isTouchDevice = window.matchMedia(
+          "(hover: none), (pointer: coarse)"
+        ).matches;
+
+        const shouldPlaySound = isHoverSection
+          ? isTouchDevice
+            ? activeMobileVideo === video
+            : soundEnabled && hoveredVideo === video
+          : soundEnabled && ratio > 0.15;
 
         video.muted = !shouldPlaySound;
       });
@@ -70,9 +78,12 @@ export default function App() {
     updateVideos();
 
     return () => observer.disconnect();
-  }, [soundEnabled, hoveredVideo]);
+  }, [soundEnabled, hoveredVideo, activeMobileVideo]);
 
   React.useEffect(() => {
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+      return;
+    }
     const moveCursor = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const interactive = target.closest("a, button, iframe, .project-video");
@@ -532,6 +543,32 @@ export default function App() {
                       setHoveredVideo(event.currentTarget)
                     }
                     onMouseLeave={() => setHoveredVideo(null)}
+                    onClick={(event) => {
+                      if (
+                        !window.matchMedia("(hover: none), (pointer: coarse)")
+                          .matches
+                      )
+                        return;
+
+                      const video = event.currentTarget;
+                      const isAlreadyActive = activeMobileVideo === video;
+
+                      document
+                        .querySelectorAll<HTMLVideoElement>(
+                          "video.project-video"
+                        )
+                        .forEach((otherVideo) => {
+                          otherVideo.muted = true;
+                        });
+
+                      if (isAlreadyActive) {
+                        video.muted = true;
+                        setActiveMobileVideo(null);
+                      } else {
+                        video.muted = false;
+                        setActiveMobileVideo(video);
+                      }
+                    }}
                   ></video>
                 </div>
               )}
@@ -609,6 +646,32 @@ export default function App() {
                       setHoveredVideo(event.currentTarget)
                     }
                     onMouseLeave={() => setHoveredVideo(null)}
+                    onClick={(event) => {
+                      if (
+                        !window.matchMedia("(hover: none), (pointer: coarse)")
+                          .matches
+                      )
+                        return;
+
+                      const video = event.currentTarget;
+                      const isAlreadyActive = activeMobileVideo === video;
+
+                      document
+                        .querySelectorAll<HTMLVideoElement>(
+                          "video.project-video"
+                        )
+                        .forEach((otherVideo) => {
+                          otherVideo.muted = true;
+                        });
+
+                      if (isAlreadyActive) {
+                        video.muted = true;
+                        setActiveMobileVideo(null);
+                      } else {
+                        video.muted = false;
+                        setActiveMobileVideo(video);
+                      }
+                    }}
                     style={{
                       width: "100%",
                       height: "100%",
@@ -631,7 +694,7 @@ export default function App() {
       <section className="contact-section section-pad" id="contact">
         <div className="section-top reveal">
           <span>03 / CONTACT</span>
-          <span>BASED IN SHIMLA, INDIA</span>
+          <span>BASED IN SHIMLA</span>
         </div>
         <h2 className="contact-heading reveal">
           GOT AN IDEA?
